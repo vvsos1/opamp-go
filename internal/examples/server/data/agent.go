@@ -621,7 +621,7 @@ func (agent *Agent) processConnectionSettingsRequest(
 		return
 	}
 
-	if csr.CheckSignature() != err {
+	if err := csr.CheckSignature(); err != nil {
 		agent.addErrorResponse("Certificate request signature check failed: "+err.Error(), response)
 		return
 	}
